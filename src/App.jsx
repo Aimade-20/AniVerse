@@ -1,20 +1,22 @@
-import {BrowserRouter , Route,Routes} from "react-router-dom"
-
-import AppLayout from "./pages/AppLayout"
-
-import './App.css'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Provider } from "react-redux";
+import AppLayout from "./pages/AppLayout";
+import HomePage from "./pages/HomePage";
+import {store} from "../src/store/store"
+import "./App.css";
 
 function App() {
-
   return (
-    <div>
+    <Provider store={store}>
       <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<AppLayout />} />
-      </Routes>
+        <Routes>
+          <Route element={<AppLayout />}>
+            <Route path="/" element={<HomePage />} />
+          </Route>
+        </Routes>
       </BrowserRouter>
-    </div>
-  )
+    </Provider>
+  );
 }
 
-export default App
+export default App;
