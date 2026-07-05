@@ -1,14 +1,8 @@
-
-
-import {
-  Box,
-  Typography,
-  Button,
-  Stack,
-} from "@mui/material";
+import { Box, Typography, Button, Stack } from "@mui/material";
 
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import PlayArrowIcon from "@mui/icons-material/PlayArrow";
+import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 
 import HeroPic from "../../public/8750970.jpg";
 
@@ -46,7 +40,7 @@ export default function HeroSection() {
           justifyContent: "center",
           px: { xs: 3, md: 8 },
           maxWidth: "650px",
-          mt:0
+          mt: 0,
         }}
       >
         <Typography
@@ -83,8 +77,7 @@ export default function HeroSection() {
             fontWeight: 900,
             fontSize: { xs: "2.5rem", md: "4rem" },
             lineHeight: 1,
-            background:
-              "linear-gradient(90deg,#6C63FF,#D946EF)",
+            background: "linear-gradient(90deg,#6C63FF,#D946EF)",
             WebkitBackgroundClip: "text",
             WebkitTextFillColor: "transparent",
             mb: 4,
@@ -100,9 +93,8 @@ export default function HeroSection() {
             mb: 5,
           }}
         >
-          Suivez vos progrès, notez vos épisodes favoris et
-          gérez votre collection personnelle d'animes et de
-          personnages.
+          Suivez vos progrès, notez vos épisodes favoris et gérez votre
+          collection personnelle d'animes et de personnages.
         </Typography>
 
         <Stack direction="row" spacing={2}>
@@ -116,9 +108,7 @@ export default function HeroSection() {
               px: 4,
               py: 1.5,
               fontWeight: 700,
-              "&:hover": {
-                bgcolor: "#f0f0f0",
-              },
+              "&:hover": { bgcolor: "#f0f0f0" },
             }}
           >
             Explorer l'anime
@@ -133,14 +123,41 @@ export default function HeroSection() {
               borderRadius: 8,
               px: 4,
               py: 1.5,
-              "&:hover": {
-                borderColor: "#fff",
-              },
+              "&:hover": { borderColor: "#fff" },
             }}
           >
             Mon Dashboard
           </Button>
         </Stack>
+      </Box>
+      <Box
+        onClick={() => {
+          document
+            .getElementById("next-section")
+            .scrollIntoView({ behavior: "smooth" });
+        }}
+        sx={{
+          position: "absolute",
+          bottom: 30,
+          left: "50%",
+          transform: "translateX(-50%)",
+          zIndex: 3,
+          width: 44,
+          height: 44,
+          borderRadius: "50%",
+          border: "2px solid rgba(255,255,255,0.4)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          cursor: "pointer",
+          animation: "bounce 2s infinite",
+          "@keyframes bounce": {
+            "0%, 100%": { transform: "translateX(-50%) translateY(0)" },
+            "50%": { transform: "translateX(-50%) translateY(8px)" },
+          },
+        }}
+      >
+        <ArrowDownwardIcon sx={{ color: "white", fontSize: 20 }} />
       </Box>
     </Box>
   );

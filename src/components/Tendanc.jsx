@@ -26,12 +26,12 @@ export default function TendanceCard() {
   if (isLoding) {
     return <CircularProgress color="secondary" />;
   }
-  console.log("data", anime.data);
+//   console.log("data", anime.data);
 
   const topAnime = anime?.data
     ? [...anime.data].sort((a, b) => b.score - a.score).slice(0, 6)
     : [];
-  console.log("topAnime", topAnime);
+//   console.log("topAnime", topAnime);
 
   return (
     <Box sx={{ px: 5, py: 6 }}>
@@ -41,23 +41,29 @@ export default function TendanceCard() {
         alignItems="center"
         mb={4}
       >
-        <Box>
-          <Typography variant="h4" fontWeight="bold" sx={{color:"white"}}>
+        <Box
+        id="next-section"
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            width: "100%",
+            mb: 4,
+          }}
+        >
+          <Typography variant="h4" fontWeight="bold" sx={{ color: "white" }}>
             • Animes Tendances
+            <Typography sx={{ color: "gray" }}>
+          Les œuvres les plus populaires du moment
+        </Typography>
           </Typography>
-
-          <Typography sx={{color:"gray"}}>
-            Les œuvres les plus populaires du moment
+          <Typography
+            fontWeight="bold"
+            sx={{ cursor: "pointer", color: "#7C5CFC" }}
+          >
+            Voir tout →
           </Typography>
         </Box>
-
-        <Typography
-          
-          fontWeight="bold"
-          sx={{ cursor: "pointer",color: "#7C5CFC"}}
-        >
-          Voir tout →
-        </Typography>
       </Box>
 
       <Grid container spacing={3}>
